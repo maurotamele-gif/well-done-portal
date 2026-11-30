@@ -6,12 +6,12 @@
 <title>Well Done · Acesso</title>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#000000">
 <script>try{var t=localStorage.getItem("wd:portal-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
-:root{--bg:#0b0b0c;--card:#151517;--line:#26262a;--text:#f5f5f4;--muted:#a3a3a8;--red:#e11d2a;--red2:#ff4150;--glow:rgba(225,29,42,.22);--foot:#6d6d73;color-scheme:dark light}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f5f3ee;--card:#fff;--line:#e7e2d8;--text:#1b1915;--muted:#6b665b;--red:#dc2626;--red2:#c81e1e;--glow:rgba(220,38,38,.10);--foot:#9a9486}}
-:root[data-theme=light]{--bg:#f5f3ee;--card:#fff;--line:#e7e2d8;--text:#1b1915;--muted:#6b665b;--red:#dc2626;--red2:#c81e1e;--glow:rgba(220,38,38,.10);--foot:#9a9486}
+:root{--bg:#000;--card:#0b0b0b;--field:#0b0b0b;--line:#26262a;--text:#f5f5f4;--muted:#a3a3a8;--red:#e11d2a;--red2:#ff4150;--glow:rgba(225,29,42,.22);--foot:#6d6d73;color-scheme:dark light}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#fff;--card:color-mix(in srgb,var(--red) 6%,#fff);--field:#fff;--line:color-mix(in srgb,var(--red) 14%,#e6e6ea);--text:#1b1915;--muted:#6b665b;--red:#dc2626;--red2:#c81e1e;--glow:rgba(220,38,38,.07);--foot:#9a9486}}
+:root[data-theme=light]{--bg:#fff;--card:color-mix(in srgb,var(--red) 6%,#fff);--field:#fff;--line:color-mix(in srgb,var(--red) 14%,#e6e6ea);--text:#1b1915;--muted:#6b665b;--red:#dc2626;--red2:#c81e1e;--glow:rgba(220,38,38,.07);--foot:#9a9486}
 *{box-sizing:border-box;margin:0}
 html,body{min-height:100%}
 body{background:radial-gradient(900px 500px at 50% -10%,var(--glow),transparent 70%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;padding:48px 20px 28px;min-height:100vh}
@@ -19,7 +19,7 @@ main{flex:1;width:100%;max-width:880px;display:flex;flex-direction:column;align-
 .logo{width:132px;height:132px;border-radius:30px;background:#000;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 18px 50px rgba(225,29,42,.18)}
 .logo img{width:100%;display:block}
 .logo{background:#000}
-.tt{position:fixed;top:14px;right:14px;height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tt{position:fixed;top:14px;right:14px;height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--field);color:var(--text);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
 .tt:hover{border-color:var(--red)}
 h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.03em;line-height:1.05;margin-top:10px}
 h1 em{font-style:normal;color:var(--red2)}
