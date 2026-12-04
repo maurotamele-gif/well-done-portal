@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const PUBLIC = path.join(__dirname, "public");
 const PORT = process.env.PORT || 3000;
-const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".otf": "font/otf", ".woff2": "font/woff2" };
 http.createServer((req, res) => {
   const url = decodeURIComponent((req.url || "/").split("?")[0]);
   if (url === "/health") { res.writeHead(200, { "content-type": "text/plain" }); return res.end("ok"); }
