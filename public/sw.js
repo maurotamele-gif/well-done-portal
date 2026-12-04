@@ -1,5 +1,5 @@
 // Well Done · Portal — service worker: torna a app instalável e abre a página inicial sem internet.
-const C = "wd-portal-v1";
+const C = "wd-portal-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== C) await caches.delete(k);
