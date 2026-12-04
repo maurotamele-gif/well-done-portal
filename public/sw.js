@@ -1,9 +1,21 @@
-// Well Done · service worker mínimo: torna a app instalável. Não guarda páginas autenticadas.
+// Well Done · Portal — service worker: torna a app instalável e abre a página inicial sem internet.
+const C = "wd-portal-v1";
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k !== C) await caches.delete(k);
+  await self.clients.claim();
+})()));
 self.addEventListener("fetch", (e) => {
-  if (e.request.mode !== "navigate") return;
-  e.respondWith(fetch(e.request).catch(() => new Response(
-    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sem ligação</title><body style="font-family:system-ui;text-align:center;padding:15vh 24px"><h2>Sem ligação à internet</h2><p>Verifique a rede e tente de novo.</p>',
-    { headers: { "content-type": "text/html; charset=utf-8" } })));
+  const r = e.request;
+  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(C);
+    try {
+      const res = await fetch(r);
+      if (res.ok && !res.redirected) cache.put(r, res.clone());
+      return res;
+    } catch (_) {
+      return (await cache.match(r)) || (r.mode === "navigate" ? await cache.match("/") : undefined) || Response.error();
+    }
+  })());
 });
